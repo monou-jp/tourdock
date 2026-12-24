@@ -1,3 +1,13 @@
 * text=auto eol=lf
 *.bat text eol=crlf
 *.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+
+# ビルドで作るファイル（差分の表示を折りたたむ）
+dist/** linguist-generated=true
+docs/tourdock.js linguist-generated=true
+docs/tourdock.min.js linguist-generated=true
+docs/tourdock.css linguist-generated=true

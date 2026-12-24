@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>基本の使い方 | TourDock サンプル</title>
+<link rel="stylesheet" href="example.css">
+<script src="../dist/tourdock.js" defer></script>
+</head>
+<!-- data-tourdock-key を変えると、見終わった人にも、もう一度案内が出ます -->
+<body data-tourdock-key="example-basic-v1">
+<header>
+  <h1>日報システム</h1>
+  <button type="button" data-tourdock-start>使い方を見る</button>
+  <a href="./">サンプル一覧</a>
+</header>
+<main>
+  <div class="panel">
+    <div class="row">
+      <button type="button" class="primary" data-tourdock="1" data-tourdock-title="新しい日報"
+              data-tourdock-text="その日の最初に、ここを押します。">新しく書く</button>
+      <!-- 権限がない人には出ないボタン。hidden のときは案内も飛ばします -->
+      <button type="button" id="admin" hidden data-tourdock="4" data-tourdock-title="管理者メニュー"
+              data-tourdock-text="管理者だけに見えます。利用者の追加はここから行います。">管理</button>
+    </div>
+  </div>
+  <div class="panel">
+    <label data-tourdock="2" data-tourdock-title="さがす" data-tourdock-text="現場名の一部でも探せます。">検索<input type="search"></label>
+    <table data-tourdock="3" data-tourdock-title="これまでの日報" data-tourdock-text="押すと中身を開けます。
+下書きには印が付きます。">
+      <tr><th>日付</th><th>現場</th><th>状態</th></tr>
+      <tr><td>12/22</td><td>A棟 空調点検</td><td>提出済み</td></tr>
+      <tr><td>12/23</td><td>B棟 給湯設備</td><td>下書き</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <p class="note">このページは、初めて開いたときだけ自動で案内が出ます。</p>
+    <div class="row">
+      <button type="button" onclick="document.getElementById('admin').hidden = !document.getElementById('admin').hidden">管理者として見る（切り替え）</button>
+      <button type="button" onclick="TourDock.reset(); location.reload()">見たことを忘れて、もう一度</button>
+    </div>
+  </div>
+</main>
+</body>
+</html>

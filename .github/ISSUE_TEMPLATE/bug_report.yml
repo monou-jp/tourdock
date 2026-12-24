@@ -1,0 +1,40 @@
+name: 不具合の報告
+description: 思ったとおりに動かないとき
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: セキュリティ上の問題は、ここには書かず SECURITY.md に沿って知らせてください。
+  - type: textarea
+    id: what
+    attributes:
+      label: 起きたこと
+      description: 何をしたら、どうなったか
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待していたこと
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 再現できる HTML
+      description: できるだけ短いものを貼ってください
+      render: html
+  - type: input
+    id: version
+    attributes:
+      label: TourDock の版
+      placeholder: "1.1.0（TourDock.version で確かめられます）"
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: ブラウザと OS
+      placeholder: "Chrome 131 / Windows 11"
+    validations:
+      required: true

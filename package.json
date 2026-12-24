@@ -1,22 +1,55 @@
 {
   "name": "tourdock",
-  "version": "1.0.0",
-  "description": "初めて使う人に、画面の上で操作を順に案内するライブラリ",
-  "main": "tourdock.js",
-  "unpkg": "tourdock.min.js",
-  "jsdelivr": "tourdock.min.js",
-  "files": [
-    "tourdock.js",
-    "tourdock.min.js"
+  "version": "1.1.0",
+  "description": "初めて使う人に、画面の上で操作を順に案内するライブラリ（依存なし・属性を書くだけ）",
+  "keywords": [
+    "tour",
+    "product-tour",
+    "onboarding",
+    "guide",
+    "walkthrough",
+    "tooltip",
+    "coachmark",
+    "a11y",
+    "vanilla-js"
   ],
+  "main": "dist/tourdock.js",
+  "types": "dist/tourdock.d.ts",
+  "unpkg": "dist/tourdock.min.js",
+  "jsdelivr": "dist/tourdock.min.js",
+  "style": "dist/tourdock.css",
+  "exports": {
+    ".": {
+      "types": "./dist/tourdock.d.ts",
+      "default": "./dist/tourdock.js"
+    },
+    "./min": "./dist/tourdock.min.js",
+    "./css": "./dist/tourdock.css",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": true,
   "scripts": {
-    "test": "node --test"
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node --test",
+    "serve": "node scripts/serve.mjs"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/monou-jp/tourdock.git"
   },
+  "bugs": {
+    "url": "https://github.com/monou-jp/tourdock/issues"
+  },
   "homepage": "https://monou-jp.github.io/tourdock/",
   "author": "門王 (https://monou.jp)",
-  "license": "BSD-3-Clause"
+  "license": "BSD-3-Clause",
+  "devDependencies": {
+    "jsdom": "^31.3.0",
+    "terser": "^5.51.4"
+  }
 }

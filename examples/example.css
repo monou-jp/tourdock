@@ -1,0 +1,21 @@
+/* サンプル画面の見た目（TourDock とは関係ありません） */
+:root { --ink: #1b2a36; --sub: #526371; --line: #d3dbe2; --soft: #f3f6f8; --key: #0b5c7a; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--soft); font: 16px/1.7 "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .8rem 1.25rem; background: var(--key); color: #fff; }
+header h1 { font-size: 1.1rem; margin: 0 auto 0 0; }
+header a { color: #fff; }
+main { max-width: 60rem; margin: 1.5rem auto; padding: 0 1.25rem; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: .5rem; padding: 1.25rem; margin-bottom: 1.25rem; }
+.row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+button { font: inherit; padding: .4rem 1rem; border: 1px solid var(--key); background: #fff; color: var(--key); border-radius: .35rem; cursor: pointer; }
+button.primary, header button { background: var(--key); color: #fff; }
+header button { border-color: #fff; }
+label { display: block; font-weight: 700; margin-bottom: .8rem; }
+input, select { display: block; width: 100%; max-width: 24rem; font: inherit; font-weight: 400; padding: .4rem .6rem; border: 1px solid #8a95a3; border-radius: .35rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid var(--line); padding: .4rem .6rem; text-align: left; }
+th { background: var(--soft); }
+.note { color: var(--sub); font-size: .92rem; }
+pre { background: #16222c; color: #e8eef3; padding: .8rem 1rem; border-radius: .45rem; overflow: auto; font: .85rem/1.6 Consolas, Menlo, monospace; }
+:focus-visible { outline: 3px solid #f0a500; outline-offset: 2px; }

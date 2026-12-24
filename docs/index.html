@@ -1,88 +1,334 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TourDock | 初めて使う人に、画面の上で操作を順に案内するライブラリ</title><meta name="description" content="新しいシステムを入れた日に、マニュアルを配らなくても使い始められるようにします。案内したい場所に説明を書くだけで、順番に光らせて説明します。"><link rel="canonical" href="https://monou-jp.github.io/tourdock/">
-<meta property="og:type" content="website"><meta property="og:title" content="TourDock | 初めて使う人に、画面の上で操作を順に案内するライブラリ"><meta property="og:description" content="新しいシステムを入れた日に、マニュアルを配らなくても使い始められるようにします。案内したい場所に説明を書くだけで、順番に光らせて説明します。"><meta property="og:url" content="https://monou-jp.github.io/tourdock/"><meta property="og:image" content="https://monou-jp.github.io/tourdock/img/og.png"><meta name="twitter:card" content="summary_large_image">
-<style>
-:root{--ink:#1b2a36;--sub:#526371;--line:#d3dbe2;--soft:#f3f6f8;--key:#0b5c7a}*{box-sizing:border-box}html{scroll-padding-top:1rem}
-body{margin:0;color:var(--ink);background:#fff;font:16px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}.w{max-width:72rem;margin:0 auto;padding:0 1.25rem}
-.top{background:var(--key);color:#fff;padding:2.75rem 0 2.25rem}.top h1{margin:0;font:700 2.5rem/1.2 Consolas,Menlo,monospace}.top p{margin:.6rem 0 0;max-width:46em}.top .t{font-size:1.2rem;font-weight:700}.top .meta{font-size:.92rem;opacity:.9}.top nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}.top a{color:#fff}
-.lay{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:2.5rem}.toc{position:sticky;top:1rem;align-self:start;margin-top:3rem;display:flex;flex-direction:column;gap:.35rem;font-size:.95rem}.toc a,main a,footer a{color:var(--key)}.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
-h2{font-size:1.45rem;line-height:1.4;margin:3rem 0 .9rem}li{margin:.3rem 0}pre{margin:0;padding:.8rem 1rem;background:#16222c;color:#e8eef3;overflow:auto;border-radius:.45rem;font:.88rem/1.7 Consolas,Menlo,monospace}code{font-family:Consolas,Menlo,monospace}:not(pre)>code{background:var(--soft);padding:.1em .35em;border-radius:.25em;overflow-wrap:anywhere}
-.scroll,.shot{overflow-x:auto}.flow{width:100%;min-width:42rem;display:block}figure{margin:0 0 2rem}figcaption{font-weight:700;margin-bottom:.5rem}.shot img{display:block;max-width:100%;height:auto}
-dl{margin:0;border-top:1px solid var(--line)}dl div{display:grid;grid-template-columns:14rem 1fr;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--line)}dt{font-weight:700}dd{margin:0}.cmds p{margin:0 0 .3rem}.cmds>div{margin-bottom:1.1rem}
-footer{margin-top:4rem!important;padding-top:1.5rem!important;padding-bottom:2.5rem!important;border-top:1px solid var(--line);color:var(--sub)}a:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
-@media(max-width:52rem){.lay{display:block}.toc{position:static;margin-top:1.5rem;flex-direction:row;flex-wrap:wrap;gap:.3rem 1rem}dl div{grid-template-columns:1fr;gap:0}.shot img{max-width:none;width:46rem}.top h1{font-size:2rem}}
-.demo{border:1px solid var(--line);border-radius:.5rem;margin:0 0 1.5rem;overflow:hidden}.demo>div{padding:1.25rem}.demo>.live{border-top:1px solid var(--line)}
-.demo p{margin:.2rem 0 .8rem}.demo>div>:last-child{margin-bottom:0}
-table{border-collapse:collapse;width:100%;font-size:.95rem;margin:0 0 1rem}th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:var(--soft)}
-.scroll{overflow-x:auto}.live label{display:block;margin:0 0 .8rem;font-weight:700}.live input:not([type=checkbox]):not([type=file]):not([type=hidden]):not(.warekiinput-pick),.live textarea,.live select{display:block;width:100%;max-width:26rem;font:inherit;padding:.45rem .6rem;border:1px solid #8a95a3;border-radius:.35rem;background:#fff;color:inherit}
-.live input,.live textarea,.live select{font-weight:400!important}.chips{margin-top:.9rem}.live textarea{max-width:none}.live fieldset{border:1px solid var(--line);border-radius:.35rem;margin:0 0 .8rem}.live fieldset label{display:inline-block;font-weight:400;margin-right:1rem}
-.live [aria-invalid=true]{border-color:#b3261e!important}
-.live>button,.live form>button,.ctl button,.chips button{font:inherit;padding:.4rem 1rem;border:1px solid var(--key);background:var(--key);color:#fff;border-radius:.35rem;cursor:pointer;margin:0 .3rem .4rem 0}.chips button,.ctl button{background:#fff;color:var(--key)}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
-.ctl{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:end;margin-top:1rem!important}.ctl label{margin:0}.err{color:#b3261e;font-weight:700}
-output{display:block;white-space:pre-wrap;font-family:Consolas,Menlo,monospace;font-size:.9rem}
-.sheet{border:1px dashed var(--line);padding:1rem;margin-top:.8rem}
-.demo pre{border-radius:0}.start li{margin:.8rem 0}
-.demo h3{font-size:1.15rem;margin:0 0 .3rem}.demo .flow{min-width:0}.live .sheet button,.live li button{font:inherit;padding:.25rem .8rem;border:1px solid var(--key);background:#fff;color:var(--key);border-radius:.35rem;cursor:pointer}
-.top h1{font-family:inherit}.shot.js img{border:1px solid var(--line);border-radius:.5rem}.shot.js img{max-width:100%;width:auto}</style>
-<script>window.TOURDOCK_CONFIG={auto:'manual',key:'demo'};</script>
-<script src="tourdock.js" defer></script></head><body>
-<header class="top"><div class="w"><h1>TourDock</h1><p class="t">初めて使う人に、画面の上で操作を順に案内するライブラリ</p><p>新しいシステムを入れた日に、マニュアルを配らなくても使い始められるようにします。案内したい場所に説明を書くだけで、順番に光らせて説明します。</p><p class="meta">依存ライブラリなし / 1ファイル（圧縮版 約7KB） / BSD 3-Clause</p><nav><a href="#demo">この場で試す</a><a href="https://github.com/monou-jp/tourdock">GitHub</a><a href="tourdock.min.js" download>圧縮版をダウンロード</a></nav></div></header>
-<div class="w lay"><nav class="toc" aria-label="目次"><a href="#use">こんなときに</a><a href="#flow">使い方の流れ</a><a href="#demo">試す</a><a href="#screen">画面の例</a><a href="#feat">できること</a><a href="#start">導入のしかた</a><a href="#options">指定できる項目</a><a href="#api">JavaScript から使う</a><a href="#notes">注意点</a><a href="#env">動作環境</a></nav><main>
-<h2 id="use">こんなときに</h2><ul><li>システムを入れた初日に、同じ質問を何度も受ける</li><li>分厚いマニュアルを配っても、読まれない</li><li>機能を追加したことに、気づいてもらえない</li><li>たまにしか使わない人が、毎回やり方を忘れる</li></ul>
-<h2 id="flow">使い方の流れ</h2><div class="scroll"><img class="flow" src="img/flow.svg" alt="読み込む（tourdock.js を置き、script を1行足す） → 説明を書く（ボタンや欄に、順番と説明を属性で書く） → 自動で案内（初めて開いた人にだけ表示される）"></div>
-<h2 id="demo">試す</h2><section class="demo"><div><h3>日報の画面を案内する</h3><p>「使い方を見る」を押すと始まります。矢印キーでも進めます。</p></div><div class="live"><button type="button" data-tourdock-start>使い方を見る</button>
-<div class="sheet">
-  <p><button type="button" data-tourdock="1" data-tourdock-title="新しい日報"
-     data-tourdock-text="その日の最初に、ここを押します。">新しく書く</button></p>
-  <label data-tourdock="2" data-tourdock-title="さがす"
-     data-tourdock-text="現場名の一部でも探せます。">検索<input></label>
-  <table data-tourdock="3" data-tourdock-title="これまでの日報"
-     data-tourdock-text="押すと中身を開けます。
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TourDock | 初めて使う人に、画面の上で操作を順に案内するライブラリ</title>
+<meta name="description" content="新しいシステムを入れた日に、マニュアルを配らなくても使い始められるようにする JavaScript ライブラリ。ボタンや入力欄に説明を書くだけで、初めての人にだけ順番に光らせて案内します。依存なし・1ファイル・BSD 3-Clause。">
+<link rel="canonical" href="https://monou-jp.github.io/tourdock/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b5c7a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TourDock | 初めて使う人に、画面の上で操作を順に案内するライブラリ">
+<meta property="og:description" content="ボタンや入力欄に説明を書くだけで、初めての人にだけ順番に光らせて案内します。依存なし・1ファイル。">
+<meta property="og:url" content="https://monou-jp.github.io/tourdock/">
+<meta property="og:image" content="https://monou-jp.github.io/tourdock/img/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css">
+<script>window.TOURDOCK_CONFIG = { auto: 'manual', key: 'docs-demo' };</script>
+<script src="tourdock.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+
+<header class="hero">
+  <div class="w hero-in">
+    <div class="hero-text">
+      <p class="logo"><img src="img/icon.svg" alt="" width="40" height="40"> TourDock</p>
+      <h1>マニュアルを配る前に、<br>画面が使い方を教えてくれる。</h1>
+      <p class="lead">ボタンや入力欄に説明を書くだけ。初めて開いた人にだけ、操作する場所を順番に光らせて案内します。新しいシステムを入れた日の「これ、どこを押すの？」を減らす JavaScript ライブラリです。</p>
+      <p class="cta">
+        <a class="btn primary" href="#demo">この場で試す</a>
+        <button type="button" class="btn" data-tourdock-start="page">このページを案内してもらう</button>
+        <a class="btn ghost" href="https://github.com/monou-jp/tourdock" data-tourdock="5" data-tourdock-tour="page" data-tourdock-title="ソースコード" data-tourdock-text="GitHub で公開しています。不具合や要望は Issues へどうぞ。">GitHub</a>
+      </p>
+      <ul class="badges" aria-label="特徴">
+        <li>依存ライブラリなし</li><li>1ファイル（gzip 約4.7KB）</li><li>BSD 3-Clause</li><li>キーボード・読み上げ対応</li>
+      </ul>
+    </div>
+    <figure class="hero-photo">
+      <img src="img/photos/team.jpg" width="1200" height="675" alt="同僚のパソコン画面をのぞき込んで、操作を説明している様子">
+      <figcaption>導入の日、こうして隣で教えていた説明を、画面に任せられます。</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="w lay">
+<nav class="toc" aria-label="目次" data-tourdock="1" data-tourdock-tour="page" data-tourdock-side="right" data-tourdock-title="目次" data-tourdock-text="知りたいところへ移動できます。">
+  <a href="#problems">解決できること</a>
+  <a href="#what">どんなもの</a>
+  <a href="#demo">試す</a>
+  <a href="#cases">用途</a>
+  <a href="#features">できること</a>
+  <a href="#install">導入のしかた</a>
+  <a href="#attributes">属性で書く</a>
+  <a href="#api">JavaScript から使う</a>
+  <a href="#style">見た目を変える</a>
+  <a href="#security">セキュリティ</a>
+  <a href="#faq">よくある質問</a>
+  <a href="#env">動作環境</a>
+</nav>
+<main id="main">
+
+<section id="problems">
+  <h2 data-tourdock="2" data-tourdock-tour="page" data-tourdock-title="何に使うものか" data-tourdock-text="まずはここで、困りごとと解決のしかたを確かめてください。">解決できること</h2>
+  <p>新しい仕組みを入れると、最初の数日は同じ質問が何度も届きます。TourDock は、その「最初の数日」を画面の上で支えます。</p>
+  <div class="cards">
+    <div class="card"><p class="q">システムを入れた初日に、同じ質問を何度も受ける</p><p class="a">初めて開いた人にだけ、自動で案内が出ます。2回目からは出ません。</p></div>
+    <div class="card"><p class="q">分厚いマニュアルを配っても、読まれない</p><p class="a">説明は、押す場所のすぐ横に出ます。読む場所と操作する場所が離れません。</p></div>
+    <div class="card"><p class="q">機能を追加したことに、気づいてもらえない</p><p class="a">保存名を <code>v2</code> に変えるだけで、全員にもう一度案内できます。</p></div>
+    <div class="card"><p class="q">たまにしか使わない人が、毎回やり方を忘れる</p><p class="a">「使い方を見る」ボタンから、いつでも見直せます。</p></div>
+  </div>
+</section>
+
+<section id="what">
+  <h2>どんなもの</h2>
+  <div class="split">
+    <div>
+      <p>案内したい場所（ボタン・入力欄・表など）に、順番と説明を <code>data-tourdock</code> 属性で書きます。ページを開くと、その場所だけが明るく残り、横に説明の吹き出しが出ます。「次へ」で次の場所に移ります。</p>
+      <ul class="checks">
+        <li>画面の作りを変えずに、あとから足せる</li>
+        <li>サーバー側の作業はいらない（HTML と JavaScript だけ）</li>
+        <li>権限で出ていないボタンは、自動で飛ばす</li>
+        <li>スマホでも吹き出しが画面からはみ出さない</li>
+      </ul>
+    </div>
+    <figure class="shot"><img src="img/step.png" width="1600" height="896" alt="表が明るく枠で囲まれ、その下に「これまでの日報」という説明の吹き出しが出ている画面" loading="lazy"><figcaption>表を案内しているところ（3つ目の説明）</figcaption></figure>
+  </div>
+  <h3>使い方の流れ</h3>
+  <div class="scroll"><img class="flow" src="img/flow.svg" width="960" height="190" alt="1 読み込む（tourdock.js を置いて script を1行足す） → 2 説明を書く（ボタンや入力欄に順番と説明を属性で書く） → 3 自動で案内（初めて開いた人にだけ順番に光らせて説明する）"></div>
+</section>
+
+<section id="demo">
+  <h2 data-tourdock="3" data-tourdock-tour="page" data-tourdock-title="この場で試す" data-tourdock-text="下の「使い方を見る」で、実際の動きを確かめられます。">この場で試す</h2>
+  <div class="demo">
+    <div class="demo-head"><h3>1. 属性を書くだけの案内</h3><p>「使い方を見る」を押すと始まります。矢印キーでも進めます。Esc で閉じます。</p></div>
+    <div class="live">
+      <button type="button" class="btn primary small" data-tourdock-start="report">使い方を見る</button>
+      <div class="sheet">
+        <p><button type="button" class="btn small" data-tourdock="1" data-tourdock-tour="report" data-tourdock-title="新しい日報"
+           data-tourdock-text="その日の最初に、ここを押します。">新しく書く</button></p>
+        <label data-tourdock="2" data-tourdock-tour="report" data-tourdock-title="さがす"
+           data-tourdock-text="現場名の一部でも探せます。">検索<input type="search"></label>
+        <div class="scroll"><table data-tourdock="3" data-tourdock-tour="report" data-tourdock-title="これまでの日報"
+           data-tourdock-text="押すと中身を開けます。
 下書きには印が付きます。">
-    <tr><th>日付</th><th>現場</th><th>状態</th></tr>
-    <tr><td>12/22</td><td>A棟 空調点検</td><td>提出済み</td></tr>
-    <tr><td>12/23</td><td>B棟 給湯設備</td><td>下書き</td></tr>
-  </table>
-  <button type="button" hidden data-tourdock="4" data-tourdock-title="管理者用">管理</button>
-</div>
-</div><pre><code>&lt;button type=&quot;button&quot; data-tourdock-start&gt;使い方を見る&lt;/button&gt;
-&lt;div class=&quot;sheet&quot;&gt;
-  &lt;p&gt;&lt;button type=&quot;button&quot; data-tourdock=&quot;1&quot; data-tourdock-title=&quot;新しい日報&quot;
-     data-tourdock-text=&quot;その日の最初に、ここを押します。&quot;&gt;新しく書く&lt;/button&gt;&lt;/p&gt;
-  &lt;label data-tourdock=&quot;2&quot; data-tourdock-title=&quot;さがす&quot;
-     data-tourdock-text=&quot;現場名の一部でも探せます。&quot;&gt;検索&lt;input&gt;&lt;/label&gt;
-  &lt;table data-tourdock=&quot;3&quot; data-tourdock-title=&quot;これまでの日報&quot;
-     data-tourdock-text=&quot;押すと中身を開けます。
-下書きには印が付きます。&quot;&gt;
-    &lt;tr&gt;&lt;th&gt;日付&lt;/th&gt;&lt;th&gt;現場&lt;/th&gt;&lt;th&gt;状態&lt;/th&gt;&lt;/tr&gt;
-    &lt;tr&gt;&lt;td&gt;12/22&lt;/td&gt;&lt;td&gt;A棟 空調点検&lt;/td&gt;&lt;td&gt;提出済み&lt;/td&gt;&lt;/tr&gt;
-    &lt;tr&gt;&lt;td&gt;12/23&lt;/td&gt;&lt;td&gt;B棟 給湯設備&lt;/td&gt;&lt;td&gt;下書き&lt;/td&gt;&lt;/tr&gt;
-  &lt;/table&gt;
-  &lt;button type=&quot;button&quot; hidden data-tourdock=&quot;4&quot; data-tourdock-title=&quot;管理者用&quot;&gt;管理&lt;/button&gt;
-&lt;/div&gt;</code></pre></section>
+          <tr><th>日付</th><th>現場</th><th>状態</th></tr>
+          <tr><td>12/22</td><td>A棟 空調点検</td><td>提出済み</td></tr>
+          <tr><td>12/23</td><td>B棟 給湯設備</td><td>下書き</td></tr>
+        </table></div>
+        <button type="button" class="btn small" hidden data-tourdock="4" data-tourdock-tour="report" data-tourdock-title="管理者用">管理</button>
+      </div>
+      <p class="hint">4つ目の「管理」ボタンは <code>hidden</code> なので、案内でも飛ばされます（権限がない人を想定）。</p>
+    </div>
+    <pre><code>&lt;button data-tourdock-start&gt;使い方を見る&lt;/button&gt;
 
-<h2 id="screen">画面の例</h2><figure><figcaption>案内しているところ</figcaption><div class="shot js"><img src="img/step.png" alt="案内しているところ" loading="lazy"></div></figure>
-<h2 id="feat">できること</h2><ul><li>ボタンや欄に、順番と説明を属性で書くだけ</li><li>初めての人にだけ自動で出し、2回目からは出さない</li><li>「使い方を見る」ボタンから、いつでも見直せる</li><li>権限がなくて表示されていないボタンは、自動で飛ばす</li><li>スマホでも、吹き出しが画面からはみ出さない</li><li>機能を追加したら、保存名を変えて全員にもう一度案内できる</li><li>矢印キー・Escキー・読み上げに対応</li></ul>
-<h2 id="start">導入のしかた</h2><ol class="start"><li><a href="tourdock.min.js" download>tourdock.min.js</a> をダウンロードして、サイトの中に置く</li><li>HTML に次のように書く（ファイル名は、置いたものに合わせる）</li></ol><pre class="solo"><code>&lt;button data-tourdock=&quot;1&quot; data-tourdock-title=&quot;新しい記録&quot;
-        data-tourdock-text=&quot;ここから今日の記録を始めます。&quot;&gt;新規作成&lt;/button&gt;
-&lt;input  data-tourdock=&quot;2&quot; data-tourdock-title=&quot;さがす&quot;
-        data-tourdock-text=&quot;名前の一部でも探せます。&quot;&gt;
-&lt;button data-tourdock-start&gt;使い方を見る&lt;/button&gt;
+&lt;button data-tourdock="1" data-tourdock-title="新しい日報"
+        data-tourdock-text="その日の最初に、ここを押します。"&gt;新しく書く&lt;/button&gt;
+&lt;label  data-tourdock="2" data-tourdock-title="さがす"
+        data-tourdock-text="現場名の一部でも探せます。"&gt;検索&lt;input&gt;&lt;/label&gt;
+&lt;table  data-tourdock="3" data-tourdock-title="これまでの日報"
+        data-tourdock-text="押すと中身を開けます。
+下書きには印が付きます。"&gt; … &lt;/table&gt;
+&lt;button hidden data-tourdock="4" data-tourdock-title="管理者用"&gt;管理&lt;/button&gt;
 
-&lt;script src=&quot;tourdock.js&quot; defer&gt;&lt;/script&gt;</code></pre>
-<p>ファイルを置かずに、CDN から読み込むこともできます。業務システムや、外部に接続できない環境では、ファイルを置く方法を使ってください。</p><pre class="solo"><code>&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monou-jp/tourdock@1.0.0/tourdock.min.js&quot; defer&gt;&lt;/script&gt;</code></pre>
-<h2 id="options">指定できる項目</h2><div class="scroll"><table><thead><tr><th>指定</th><th>既定値</th><th>内容</th></tr></thead><tbody><tr><td><code>data-tourdock</code></td><td>なし</td><td>案内する順番（数字）</td></tr><tr><td><code>data-tourdock-title</code></td><td>なし</td><td>見出し</td></tr><tr><td><code>data-tourdock-text</code></td><td>なし</td><td>説明文。改行もそのまま出る</td></tr><tr><td><code>data-tourdock-start</code>（button）</td><td>なし</td><td>押すと案内を始める</td></tr><tr><td><code>data-tourdock-key</code>（body）</td><td>ページの場所</td><td>見終わったことを覚える名前。<code>v2</code> のように変えると、全員にもう一度出る</td></tr><tr><td><code>data-tourdock-auto</code>（body）</td><td><code>once</code></td><td><code>manual</code> にすると、自動では始めない</td></tr></tbody></table></div>
-<h2 id="api">JavaScript から使う</h2><pre class="solo"><code>TourDock.start({
-  key: &#x27;shift-v2&#x27;,
+&lt;script src="tourdock.js" defer&gt;&lt;/script&gt;</code></pre>
+  </div>
+
+  <div class="demo">
+    <div class="demo-head"><h3>2. JavaScript で、あいさつから始める</h3><p>対象を決めない説明は、画面の中央に出ます。吹き出しの向きも指定できます。</p></div>
+    <div class="live">
+      <div class="row">
+        <button type="button" class="btn primary small" id="js-demo">案内を始める</button>
+        <button type="button" class="btn small" id="js-target">シフトを追加</button>
+        <select id="js-month" aria-label="月"><option>2026年12月</option><option>2027年1月</option></select>
+      </div>
+      <output id="js-log" aria-live="polite"></output>
+    </div>
+    <pre><code>TourDock.start({
+  key: 'shift-v1',
   steps: [
-    { title: &#x27;ようこそ&#x27;, text: &#x27;1分で使い方を説明します。&#x27; },          // target なしは画面中央
-    { target: &#x27;#new&#x27;, title: &#x27;新しい記録&#x27;, text: &#x27;ここから始めます。&#x27; }
+    { title: 'ようこそ', text: '1分で使い方を説明します。' },     // target なしは画面中央
+    { target: '#js-target', title: 'シフトを追加', text: 'ここから1日ずつ追加します。', side: 'right' },
+    { target: '#js-month', title: '月を切り替える', text: '来月の分も先に入れられます。' }
   ],
-  onEnd: (why, step) =&gt; console.log(why, step)                       // done / skip
-});
-TourDock.stop(); TourDock.reset(&#x27;shift-v2&#x27;);</code></pre><p><code>window.TOURDOCK_CONFIG</code> で、ボタンの文言（<code>next</code> <code>prev</code> <code>done</code> <code>skip</code>）も変えられます。</p>
-<h2 id="notes">注意点</h2><ul><li>見終わったかどうかは、その端末のブラウザに保存します。別の端末やブラウザでは、もう一度出ます。共有端末で人ごとに分けたいときは、<code>data-tourdock-key</code> に利用者IDを含めてください。</li><li>1回の案内は5つ前後までがおすすめです。多いと途中で閉じられます。</li><li>複数のページにまたがる案内には対応していません。ページごとに分けてください。</li><li>案内の間は、後ろの画面を操作できません。</li></ul>
-<h2 id="env">動作環境</h2><p>Chrome・Edge・Firefox・Safari の最近の版を想定しています。Internet Explorer では動きません。動作確認は Chromium で行っています。ほかのブラウザで使う場合は、公開前に確認してください。</p>
-</main></div><footer class="w"><p>BSD 3-Clause License / 制作: <a href="https://monou.jp">門王</a></p></footer></body></html>
+  onEnd: (reason, index) =&gt; console.log(reason, index)       // done / skip
+});</code></pre>
+  </div>
+</section>
+
+<section id="cases">
+  <h2>用途</h2>
+  <div class="split rev">
+    <figure class="photo"><img src="img/photos/desk.jpg" width="1200" height="800" alt="窓辺の机でノートパソコンを操作している人の手元" loading="lazy"></figure>
+    <ul class="cases">
+      <li><b>業務システムの導入</b>日報・勤怠・在庫・予約など、現場の人が毎日使う画面の初日に。</li>
+      <li><b>社内ツール・管理画面</b>作った人しか使い方を知らない画面に、説明を残しておけます。</li>
+      <li><b>新機能のお知らせ</b>保存名を変えて、追加したボタンだけを案内できます。</li>
+      <li><b>年に数回しか使わない画面</b>年末調整・棚卸し・決算のように、毎回忘れる作業に。</li>
+      <li><b>共有端末・受付端末</b>保存先を差し替えれば、人ごとに「見たかどうか」を分けられます。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="features">
+  <h2>できること</h2>
+  <div class="grid">
+    <div><h3>属性を書くだけ</h3><p>順番・見出し・説明を <code>data-tourdock</code> 属性で書きます。JavaScript を書かなくても動きます。</p></div>
+    <div><h3>初めての人にだけ</h3><p>見終わったら覚えて、次からは自動で出しません。閉じた場合も同じです。</p></div>
+    <div><h3>いつでも見直せる</h3><p><code>data-tourdock-start</code> を付けたボタンで、いつでも始められます。</p></div>
+    <div><h3>隠れたものは飛ばす</h3><p>権限や画面幅で表示されていない要素は、案内から外します。途中で消えたものも飛ばします。</p></div>
+    <div><h3>もう一度全員に</h3><p>保存名（<code>data-tourdock-key</code>）を変えると、見終わった人にも再び出ます。</p></div>
+    <div><h3>複数の案内</h3><p><code>data-tourdock-tour</code> で名前を付けると、1つのページに機能ごとの案内を置けます。</p></div>
+    <div><h3>スマホ対応</h3><p>吹き出しは、画面に収まる側（下・上・右・左）を自動で選びます。</p></div>
+    <div><h3>キーボード・読み上げ</h3><p>矢印キーで移動、Esc で閉じる。<code>&lt;dialog&gt;</code> を使い、読み上げソフトにも見出しと説明を伝えます。</p></div>
+    <div><h3>日本語・英語</h3><p><code>&lt;html lang&gt;</code> に合わせてボタンの文言が変わります。ほかの言語も足せます。</p></div>
+    <div><h3>保存先を選べる</h3><p>既定はブラウザ（localStorage）。サーバーに保存すれば、端末をまたいで覚えられます。</p></div>
+    <div><h3>CSP に対応</h3><p>nonce を付けるか、CSS ファイルを読み込む形で、厳しい CSP のサイトでも使えます。</p></div>
+    <div><h3>軽い・依存なし</h3><p>1ファイルで完結。React・Vue などとも、同じページで一緒に使えます。</p></div>
+  </div>
+</section>
+
+<section id="install">
+  <h2 data-tourdock="4" data-tourdock-tour="page" data-tourdock-title="導入のしかた" data-tourdock-text="ファイルを1つ置いて、属性を書くだけです。">導入のしかた</h2>
+  <ol class="steps">
+    <li>
+      <h3>ファイルを置く</h3>
+      <p><a href="tourdock.min.js" download>tourdock.min.js</a> をダウンロードして、サイトの中に置きます（<a href="https://github.com/monou-jp/tourdock/releases">Releases</a> からも取得できます）。</p>
+    </li>
+    <li>
+      <h3>読み込む</h3>
+      <pre><code>&lt;script src="tourdock.min.js" defer&gt;&lt;/script&gt;</code></pre>
+    </li>
+    <li>
+      <h3>案内したい場所に書く</h3>
+      <pre><code>&lt;button data-tourdock="1" data-tourdock-title="新しい記録"
+        data-tourdock-text="ここから今日の記録を始めます。"&gt;新規作成&lt;/button&gt;
+&lt;input  data-tourdock="2" data-tourdock-title="さがす"
+        data-tourdock-text="名前の一部でも探せます。"&gt;
+&lt;button data-tourdock-start&gt;使い方を見る&lt;/button&gt;</code></pre>
+    </li>
+  </ol>
+  <p>これだけで、初めて開いた人に案内が出ます。試し直すときは、ブラウザの開発者ツールで <code>TourDock.reset()</code> を実行してください。</p>
+  <h3>ファイルを置かずに使う</h3>
+  <p>CDN（jsDelivr）から読み込むこともできます。業務システムや、外部に接続できない環境では、ファイルを置く方法を使ってください。</p>
+  <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/monou-jp/tourdock@1.1.0/dist/tourdock.min.js" defer&gt;&lt;/script&gt;</code></pre>
+  <h3>npm で入れる</h3>
+  <pre><code>npm install github:monou-jp/tourdock</code></pre>
+  <pre><code>import TourDock from 'tourdock';   // 型定義（tourdock.d.ts）付き
+TourDock.start();</code></pre>
+</section>
+
+<section id="attributes">
+  <h2>属性で書く</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>属性</th><th>付ける場所</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-tourdock</code></td><td>案内する要素</td><td>順番（数字）。小数も使えます</td></tr>
+      <tr><td><code>data-tourdock-title</code></td><td>案内する要素</td><td>見出し</td></tr>
+      <tr><td><code>data-tourdock-text</code></td><td>案内する要素</td><td>説明文。改行もそのまま出ます</td></tr>
+      <tr><td><code>data-tourdock-side</code></td><td>案内する要素</td><td>吹き出しを優先して置く側（<code>top</code> <code>bottom</code> <code>left</code> <code>right</code>）。入らなければ別の側に置きます</td></tr>
+      <tr><td><code>data-tourdock-tour</code></td><td>案内する要素</td><td>案内の名前。1つのページに複数の案内を置くときに使います</td></tr>
+      <tr><td><code>data-tourdock-start</code></td><td>ボタン</td><td>押すと案内を始めます。値に名前を書くと、その案内を始めます</td></tr>
+      <tr><td><code>data-tourdock-key</code></td><td><code>&lt;body&gt;</code></td><td>見終わったことを覚える名前（既定はページの場所）。<code>v2</code> のように変えると、全員にもう一度出ます</td></tr>
+      <tr><td><code>data-tourdock-auto</code></td><td><code>&lt;body&gt;</code></td><td><code>once</code>（既定・初めての人にだけ）／<code>manual</code>（自動では出さない）／<code>always</code>（毎回出す）</td></tr>
+    </tbody>
+  </table></div>
+  <p>名前を付けた案内（<code>data-tourdock-tour</code>）は、自動では始まりません。ボタンか JavaScript から始めてください。</p>
+</section>
+
+<section id="api">
+  <h2>JavaScript から使う</h2>
+  <h3>設定</h3>
+  <p><code>TourDock.start(設定)</code> に渡すか、読み込む前に <code>window.TOURDOCK_CONFIG</code> に書くと、すべての案内に効きます。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>設定</th><th>既定値</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td><code>steps</code></td><td>属性から作る</td><td><code>[{ target, title, text, side }]</code>。<code>target</code> はセレクタか要素。省略すると画面中央</td></tr>
+      <tr><td><code>key</code></td><td>ページの場所</td><td>見終わったことを覚える名前</td></tr>
+      <tr><td><code>tour</code></td><td>なし</td><td>属性の <code>data-tourdock-tour</code> に対応する名前</td></tr>
+      <tr><td><code>auto</code></td><td><code>once</code></td><td><code>once</code> / <code>manual</code> / <code>always</code></td></tr>
+      <tr><td><code>side</code></td><td>なし</td><td>吹き出しを優先して置く側</td></tr>
+      <tr><td><code>padding</code></td><td><code>6</code></td><td>枠と対象の間のすき間（px）</td></tr>
+      <tr><td><code>lang</code></td><td><code>&lt;html lang&gt;</code></td><td>ボタンの言語（<code>ja</code> / <code>en</code>）</td></tr>
+      <tr><td><code>next</code> <code>prev</code> <code>done</code> <code>skip</code> <code>title</code></td><td>言語に合わせる</td><td>ボタンの文言と、見出しがないときの見出し</td></tr>
+      <tr><td><code>storage</code></td><td>localStorage</td><td><code>{ get(key), set(key, value), remove(key) }</code> を持つもの</td></tr>
+      <tr><td><code>css</code></td><td><code>true</code></td><td><code>false</code> にすると見た目を埋め込みません</td></tr>
+      <tr><td><code>nonce</code></td><td>なし</td><td>埋め込む <code>&lt;style&gt;</code> に付ける CSP の nonce</td></tr>
+      <tr><td><code>onStart</code> <code>onStep</code> <code>onEnd</code></td><td>なし</td><td><code>onStart(total)</code> / <code>onStep(index, step)</code> / <code>onEnd(reason, index)</code></td></tr>
+    </tbody>
+  </table></div>
+  <h3>関数</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>関数</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td><code>TourDock.start(設定)</code></td><td>案内を始めます。案内できる項目がなければ <code>false</code></td></tr>
+      <tr><td><code>TourDock.stop()</code></td><td>閉じます（見終わった扱いになります）</td></tr>
+      <tr><td><code>TourDock.next()</code> / <code>prev()</code> / <code>goTo(番号)</code></td><td>移動します（番号は 0 から）</td></tr>
+      <tr><td><code>TourDock.isActive()</code> / <code>current()</code></td><td>案内中かどうか／今の番号</td></tr>
+      <tr><td><code>TourDock.seen(key)</code></td><td>見終わっているかどうか</td></tr>
+      <tr><td><code>TourDock.reset(key)</code></td><td>見終わった記録を消します。<code>{ tour: '名前' }</code> も渡せます</td></tr>
+      <tr><td><code>TourDock.resetAll()</code></td><td>TourDock の記録をすべて消します</td></tr>
+      <tr><td><code>TourDock.labels</code></td><td>言語ごとの文言。<code>TourDock.labels.fr = {…}</code> のように足せます</td></tr>
+    </tbody>
+  </table></div>
+  <h3>イベント</h3>
+  <p><code>document</code> に <code>tourdock:start</code>・<code>tourdock:step</code>・<code>tourdock:end</code> が届きます。アクセス解析に送れば、どこで閉じられているかが分かります。</p>
+  <pre><code>document.addEventListener('tourdock:end', (e) =&gt; {
+  // e.detail = { tour, reason: 'done' | 'skip' | 'restart', step }
+  analytics.track('tour_end', e.detail);
+});</code></pre>
+  <h3>サーバーに保存して、端末をまたいで覚える</h3>
+  <pre><code>// ページを作るときに、見終わった案内の一覧を埋め込んでおく
+const done = new Set(window.SEEN_TOURS);
+window.TOURDOCK_CONFIG = {
+  key: 'user-' + window.USER_ID,
+  storage: {
+    get: (k) =&gt; done.has(k) ? '1' : null,
+    set: (k) =&gt; { done.add(k); fetch('/api/tours/seen', { method: 'POST', body: k }); },
+    remove: (k) =&gt; { done.delete(k); fetch('/api/tours/seen', { method: 'DELETE', body: k }); }
+  }
+};</code></pre>
+</section>
+
+<section id="style">
+  <h2>見た目を変える</h2>
+  <p>CSS 変数で、色や角丸を変えられます。</p>
+  <pre><code>:root {
+  --tourdock-key: #8a3ffc;               /* ボタンの色 */
+  --tourdock-key-fg: #fff;               /* 「次へ」ボタンの文字色 */
+  --tourdock-ring: #ffc247;              /* 枠の色 */
+  --tourdock-shade: rgba(15,25,35,.62);  /* 後ろを暗くする色 */
+  --tourdock-bg: #fff;                   /* 吹き出しの背景 */
+  --tourdock-fg: #1b2a36;                /* 吹き出しの文字色 */
+  --tourdock-radius: .4rem;              /* 枠の角丸 */
+}</code></pre>
+  <p>要素には <code>.tourdock</code>・<code>.tourdock-hole</code>・<code>.tourdock-card</code> などのクラスが付いています。吹き出しには、置いた側が <code>data-side</code> 属性で付きます。</p>
+</section>
+
+<section id="security">
+  <h2>セキュリティ</h2>
+  <ul>
+    <li>見出しと説明は文字として表示し、HTML としては解釈しません。利用者が入力した文字を説明に使っても、スクリプトは動きません。</li>
+    <li>外部への通信はしません。保存するのは「見終わった時刻」だけです（キーは <code>tourdock:</code> から始まります）。</li>
+    <li>CSP で埋め込みの style を禁止している場合は、<code>nonce</code> を指定するか、<code>css: false</code> にして <code>tourdock.css</code> を読み込んでください。</li>
+    <li>問題を見つけた場合は、<a href="https://github.com/monou-jp/tourdock/security/policy">セキュリティポリシー</a>に沿って、非公開で知らせてください。</li>
+  </ul>
+</section>
+
+<section id="faq">
+  <h2>よくある質問</h2>
+  <details><summary>別のパソコンで開くと、もう一度出ます</summary><p>見終わったかどうかは、既定ではそのブラウザに保存します。端末をまたいで覚えたい場合は、<a href="#api">サーバーに保存する例</a>のように <code>storage</code> を差し替えてください。</p></details>
+  <details><summary>共有端末で、人ごとに分けたい</summary><p><code>data-tourdock-key</code>（または設定の <code>key</code>）に利用者 ID を含めてください。</p></details>
+  <details><summary>複数のページにまたがって案内できますか</summary><p>できません。ページごとに案内を分けてください。1つの案内は5つ前後までがおすすめです。多いと途中で閉じられます。</p></details>
+  <details><summary>React や Vue でも使えますか</summary><p>使えます。画面を描いたあとに <code>TourDock.start({ steps })</code> を呼んでください。<code>target</code> にはセレクタも要素も渡せます。案内の間、後ろの画面は操作できません。</p></details>
+  <details><summary>表示されない・すぐ終わる</summary><p>案内する要素が <code>hidden</code> や <code>display:none</code> だと飛ばされます。開発者ツールのコンソールに <code>TourDock:</code> から始まる警告が出ていないか確かめてください。</p></details>
+</section>
+
+<section id="env">
+  <h2>動作環境</h2>
+  <p>Chrome・Edge・Firefox・Safari の最近の版を想定しています（<code>&lt;dialog&gt;</code> を使います）。Internet Explorer では動きません。動作確認は Chromium で行っています。ほかのブラウザで使う場合は、公開前に確認してください。</p>
+  <p><a href="https://github.com/monou-jp/tourdock/tree/main/examples">サンプル集</a>・<a href="https://github.com/monou-jp/tourdock/blob/main/CHANGELOG.md">変更履歴</a>・<a href="https://github.com/monou-jp/tourdock/blob/main/CONTRIBUTING.md">開発に参加する</a></p>
+</section>
+
+</main>
+</div>
+
+<footer class="w foot">
+  <p>BSD 3-Clause License / 制作: <a href="https://monou.jp">門王</a> / <a href="https://github.com/monou-jp/tourdock">GitHub</a></p>
+  <p class="credit">写真: <a href="https://unsplash.com/photos/two-colleagues-collaborating-on-a-computer-screen-0xvyG-lW0oE">Vitaly Gariev</a>・<a href="https://unsplash.com/photos/macbook-pro-beside-white-and-green-plastic-cups-on-white-table-SZ6Uc4chfCo">Nicolas J Leclercq</a>（<a href="https://unsplash.com/license">Unsplash License</a>）</p>
+</footer>
+</body>
+</html>

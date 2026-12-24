@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 埋め込みの script と style を禁止した、厳しい CSP の例 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'">
+<title>CSP が厳しいサイトで使う | TourDock サンプル</title>
+<link rel="stylesheet" href="example.css">
+<!-- 見た目は CSS ファイルで読み込む -->
+<link rel="stylesheet" href="../dist/tourdock.css">
+<!-- css: false の指定は、data 属性では書けないので、別ファイルで書く -->
+<script src="csp-config.js"></script>
+<script src="../dist/tourdock.js" defer></script>
+</head>
+<body data-tourdock-auto="manual">
+<header>
+  <h1>CSP の例</h1>
+  <button type="button" data-tourdock-start>使い方を見る</button>
+  <a href="./">サンプル一覧</a>
+</header>
+<main>
+  <div class="panel">
+    <button type="button" class="primary" data-tourdock="1" data-tourdock-title="CSP が厳しくても動く"
+            data-tourdock-text="見た目を埋め込まず、tourdock.css を読み込んで使います。">申請する</button>
+  </div>
+  <p class="note">nonce を使っている場合は、TOURDOCK_CONFIG に { nonce: '…' } を指定する方法もあります。</p>
+</main>
+</body>
+</html>

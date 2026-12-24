@@ -1,1 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 170" role="img" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Meiryo,sans-serif"><title>使い方の流れ: 読み込む → 説明を書く → 自動で案内</title><rect width="960" height="170" fill="#fff"/><rect x="10" y="10" width="280" height="150" rx="8" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/><circle cx="42" cy="45" r="16" fill="#0b5c7a"/><text x="42" y="51" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">1</text><text x="70" y="52" font-size="20" font-weight="700" fill="#1b2a36">読み込む</text><text x="28" y="92" font-size="16" fill="#1b2a36">tourdock.js を置き、script を1</text><text x="28" y="118" font-size="16" fill="#1b2a36">行足す</text><path d="M298 85h22m-8 -7l8 7l-8 7" fill="none" stroke="#0b5c7a" stroke-width="2.5"/><rect x="330" y="10" width="280" height="150" rx="8" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/><circle cx="362" cy="45" r="16" fill="#0b5c7a"/><text x="362" y="51" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">2</text><text x="390" y="52" font-size="20" font-weight="700" fill="#1b2a36">説明を書く</text><text x="348" y="92" font-size="16" fill="#1b2a36">ボタンや欄に、順番と説明を属性</text><text x="348" y="118" font-size="16" fill="#1b2a36">で書く</text><path d="M618 85h22m-8 -7l8 7l-8 7" fill="none" stroke="#0b5c7a" stroke-width="2.5"/><rect x="650" y="10" width="280" height="150" rx="8" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/><circle cx="682" cy="45" r="16" fill="#0b5c7a"/><text x="682" y="51" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">3</text><text x="710" y="52" font-size="20" font-weight="700" fill="#1b2a36">自動で案内</text><text x="668" y="92" font-size="16" fill="#1b2a36">初めて開いた人にだけ表示される</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 190" role="img" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI',Meiryo,sans-serif">
+  <title>使い方の流れ: 1 読み込む → 2 説明を書く → 3 自動で案内</title>
+  <rect width="960" height="190" fill="#fff"/>
+  <g>
+    <rect x="10" y="10" width="280" height="170" rx="10" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/>
+    <circle cx="44" cy="46" r="17" fill="#0b5c7a"/>
+    <text x="44" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">1</text>
+    <text x="72" y="53" font-size="21" font-weight="700" fill="#1b2a36">読み込む</text>
+    <text x="30" y="95" font-size="16" fill="#1b2a36">tourdock.js を置いて、</text>
+    <text x="30" y="121" font-size="16" fill="#1b2a36">script を1行足す</text>
+    <rect x="30" y="137" width="240" height="28" rx="5" fill="#16222c"/>
+    <text x="40" y="156" font-size="13" fill="#e8eef3" font-family="Consolas,Menlo,monospace">&lt;script src="tourdock.js"&gt;</text>
+  </g>
+  <path d="M298 95h22m-8 -8l8 8l-8 8" fill="none" stroke="#0b5c7a" stroke-width="2.5"/>
+  <g>
+    <rect x="330" y="10" width="280" height="170" rx="10" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/>
+    <circle cx="364" cy="46" r="17" fill="#0b5c7a"/>
+    <text x="364" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">2</text>
+    <text x="392" y="53" font-size="21" font-weight="700" fill="#1b2a36">説明を書く</text>
+    <text x="350" y="95" font-size="16" fill="#1b2a36">ボタンや入力欄に、</text>
+    <text x="350" y="121" font-size="16" fill="#1b2a36">順番と説明を属性で書く</text>
+    <rect x="350" y="137" width="240" height="28" rx="5" fill="#16222c"/>
+    <text x="360" y="156" font-size="13" fill="#e8eef3" font-family="Consolas,Menlo,monospace">data-tourdock="1"</text>
+  </g>
+  <path d="M618 95h22m-8 -8l8 8l-8 8" fill="none" stroke="#0b5c7a" stroke-width="2.5"/>
+  <g>
+    <rect x="650" y="10" width="300" height="170" rx="10" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/>
+    <circle cx="684" cy="46" r="17" fill="#0b5c7a"/>
+    <text x="684" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">3</text>
+    <text x="712" y="53" font-size="21" font-weight="700" fill="#1b2a36">自動で案内</text>
+    <text x="670" y="95" font-size="16" fill="#1b2a36">初めて開いた人にだけ、</text>
+    <text x="670" y="121" font-size="16" fill="#1b2a36">順番に光らせて説明する</text>
+    <rect x="670" y="137" width="96" height="28" rx="5" fill="#fff" stroke="#ffc247" stroke-width="3"/>
+    <text x="718" y="156" text-anchor="middle" font-size="13" fill="#0b5c7a" font-weight="700">新しく書く</text>
+    <rect x="778" y="134" width="150" height="34" rx="5" fill="#fff" stroke="#c7d1d9"/>
+    <text x="790" y="156" font-size="12" fill="#1b2a36">ここから始めます</text>
+  </g>
+</svg>

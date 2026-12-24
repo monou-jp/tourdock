@@ -1,0 +1,141 @@
+/*! TourDock v1.1.0 | BSD-3-Clause | https://github.com/monou-jp/tourdock */
+/*
+ * TourDock の見た目
+ * ビルド時に圧縮して tourdock.js に埋め込みます。
+ * CSP で style の埋め込みを禁止しているサイトでは、dist/tourdock.css を <link> で読み込み、
+ * TOURDOCK_CONFIG に { css: false } を指定してください。
+ *
+ * 色や角丸は、次の CSS 変数で変えられます。
+ *   --tourdock-shade  後ろの画面を暗くする色
+ *   --tourdock-ring   案内している場所の枠の色
+ *   --tourdock-radius 枠の角丸
+ *   --tourdock-bg     吹き出しの背景
+ *   --tourdock-fg     吹き出しの文字色
+ *   --tourdock-key    ボタンの色
+ *   --tourdock-key-fg 「次へ」ボタンの文字色
+ */
+.tourdock {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+    z-index: 2147483000;
+    font: inherit;
+    color: inherit;
+}
+.tourdock::backdrop { background: transparent; }
+.tourdock:not([open]) { display: none; }
+
+.tourdock-hole {
+    position: absolute;
+    border-radius: var(--tourdock-radius, .4rem);
+    box-shadow: 0 0 0 200vmax var(--tourdock-shade, rgba(15, 25, 35, .62));
+    outline: 3px solid var(--tourdock-ring, #ffc247);
+    pointer-events: none;
+}
+.tourdock-hole[data-empty] { outline: none; }
+
+.tourdock-card {
+    position: absolute;
+    box-sizing: border-box;
+    width: min(22rem, calc(100vw - 16px));
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    overflow: auto;
+    padding: 1.1rem 1.2rem;
+    border-radius: .5rem;
+    background: var(--tourdock-bg, #fff);
+    color: var(--tourdock-fg, #1b2a36);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .28);
+    line-height: 1.7;
+    text-align: left;
+}
+/* 利用するサイトの h2 や p の見た目が入り込まないように、主なものを打ち消す */
+.tourdock-card h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: normal;
+    text-transform: none;
+    margin: 0 2rem .3rem 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    outline: 0;
+    color: inherit;
+}
+.tourdock-card h2::before,
+.tourdock-card h2::after { content: none; }
+.tourdock-card p {
+    font-size: 1rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    margin: 0 0 1rem;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+.tourdock-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+.tourdock-count {
+    margin-right: auto;
+    font-size: .9em;
+}
+.tourdock-card [hidden] { display: none; }
+.tourdock-card button {
+    font: inherit;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    box-shadow: none;
+    text-transform: none;
+    margin: 0;
+    padding: .35em 1em;
+    border: 1px solid var(--tourdock-key, #0b5c7a);
+    border-radius: .35rem;
+    background: transparent;
+    color: var(--tourdock-key, #0b5c7a);
+    cursor: pointer;
+}
+.tourdock-card button:focus-visible {
+    outline: 3px solid var(--tourdock-ring, #ffc247);
+    outline-offset: 2px;
+}
+.tourdock-card .tourdock-next {
+    background: var(--tourdock-key, #0b5c7a);
+    color: var(--tourdock-key-fg, #fff);
+    font-weight: 700;
+}
+.tourdock-card .tourdock-x {
+    position: absolute;
+    top: .5rem;
+    right: .5rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    font-size: 1.3rem;
+    line-height: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .tourdock-hole,
+    .tourdock-card { transition: left .2s, top .2s, width .2s, height .2s; }
+}
+@media (forced-colors: active) {
+    .tourdock-hole { outline-color: Highlight; }
+    .tourdock-card { border: 2px solid CanvasText; }
+}

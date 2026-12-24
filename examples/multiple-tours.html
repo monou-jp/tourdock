@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1つのページに複数の案内 | TourDock サンプル</title>
+<link rel="stylesheet" href="example.css">
+<script src="../dist/tourdock.js" defer></script>
+</head>
+<body data-tourdock-auto="manual">
+<header>
+  <h1>在庫管理</h1>
+  <a href="./">サンプル一覧</a>
+</header>
+<main>
+  <div class="panel">
+    <h2>入庫</h2>
+    <p><button type="button" data-tourdock-start="in">入庫の使い方</button></p>
+    <label data-tourdock="1" data-tourdock-tour="in" data-tourdock-title="品番" data-tourdock-text="バーコードを読み取ると、自動で入ります。">品番<input></label>
+    <label data-tourdock="2" data-tourdock-tour="in" data-tourdock-title="数量" data-tourdock-text="箱の数ではなく、中身の数を入れます。">数量<input type="number"></label>
+    <button type="button" class="primary" data-tourdock="3" data-tourdock-tour="in" data-tourdock-title="登録" data-tourdock-text="押すと在庫に足されます。">登録</button>
+  </div>
+  <div class="panel">
+    <h2>棚卸し</h2>
+    <p><button type="button" data-tourdock-start="count">棚卸しの使い方</button></p>
+    <label data-tourdock="1" data-tourdock-tour="count" data-tourdock-title="棚を選ぶ" data-tourdock-text="今いる棚を選びます。">棚<select><option>A-01</option><option>A-02</option></select></label>
+    <button type="button" class="primary" data-tourdock="2" data-tourdock-tour="count" data-tourdock-title="数え終わったら" data-tourdock-text="差があった品物だけ、一覧に出ます。">確定</button>
+  </div>
+  <p class="note">data-tourdock-tour で案内に名前を付け、data-tourdock-start="名前" のボタンで始めます。見終わったかどうかも、案内ごとに覚えます。</p>
+</main>
+</body>
+</html>

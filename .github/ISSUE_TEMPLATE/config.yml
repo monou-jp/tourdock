@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: セキュリティ上の問題
+    url: https://github.com/monou-jp/tourdock/security/advisories/new
+    about: 公開の Issue ではなく、こちらから非公開で知らせてください
+  - name: マニュアル
+    url: https://monou-jp.github.io/tourdock/
+    about: 使い方・よくある質問

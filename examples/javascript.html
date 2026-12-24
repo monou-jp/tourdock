@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JavaScript から使う | TourDock サンプル</title>
+<link rel="stylesheet" href="example.css">
+<script>
+  // 読み込む前に書いておくと、すべての案内に効きます
+  window.TOURDOCK_CONFIG = { auto: 'manual', next: '次へ ›', done: 'はじめる' };
+</script>
+<script src="../dist/tourdock.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>シフト表</h1>
+  <button type="button" id="help">使い方を見る</button>
+  <a href="./">サンプル一覧</a>
+</header>
+<main>
+  <div class="panel">
+    <div class="row">
+      <button type="button" id="new" class="primary">シフトを追加</button>
+      <label style="margin:0">月<select id="month"><option>2026年12月</option><option>2027年1月</option></select></label>
+    </div>
+  </div>
+  <div class="panel" id="table">
+    <table>
+      <tr><th>名前</th><th>月</th><th>火</th><th>水</th></tr>
+      <tr><td>佐藤</td><td>早</td><td>遅</td><td>休</td></tr>
+      <tr><td>鈴木</td><td>休</td><td>早</td><td>早</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <p class="note">案内の進み具合（イベント）:</p>
+    <pre id="log"></pre>
+  </div>
+</main>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var log = document.getElementById('log');
+    function write(s) { log.textContent += s + '\n'; }
+
+    var steps = [
+      { title: 'ようこそ', text: '1分で使い方を説明します。\n矢印キーでも進めます。' },   // target なしは画面中央
+      { target: '#new', title: 'シフトを追加', text: 'ここから1日ずつ追加します。', side: 'right' },
+      { target: '#month', title: '月を切り替える', text: '来月の分も先に入れられます。' },
+      { target: '#table', title: 'シフト表', text: '「早」「遅」「休」を押すと変えられます。', side: 'top' }
+    ];
+    function guide() {
+      TourDock.start({
+        key: 'example-shift-v1',
+        steps: steps,
+        onEnd: function (why, i) { write('onEnd: ' + why + '（' + (i + 1) + '番目で終了）'); }
+      });
+    }
+    document.getElementById('help').addEventListener('click', guide);
+    document.addEventListener('tourdock:step', function (e) { write('tourdock:step ' + (e.detail.index + 1) + ' / ' + e.detail.total); });
+
+    // 見たことがなければ、最初に1回だけ出す
+    if (!TourDock.seen('example-shift-v1')) guide();
+  });
+</script>
+</body>
+</html>

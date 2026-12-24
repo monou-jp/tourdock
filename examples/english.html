@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English page | TourDock example</title>
+<link rel="stylesheet" href="example.css">
+<script src="../dist/tourdock.js" defer></script>
+</head>
+<!-- <html lang="en"> switches the buttons to English automatically -->
+<body data-tourdock-auto="manual">
+<header>
+  <h1>Expense report</h1>
+  <button type="button" data-tourdock-start>How to use</button>
+  <a href="./">Examples</a>
+</header>
+<main>
+  <div class="panel">
+    <label data-tourdock="1" data-tourdock-title="Amount" data-tourdock-text="Enter the total, including tax.">Amount<input type="number"></label>
+    <button type="button" class="primary" data-tourdock="2" data-tourdock-title="Submit" data-tourdock-text="Your manager gets an email right away.">Submit</button>
+  </div>
+</main>
+</body>
+</html>
